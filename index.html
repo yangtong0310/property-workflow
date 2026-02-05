@@ -1792,7 +1792,12 @@
                     {items.map(item => (
                       <div key={item.id} className={`pipeline-card ${item.priority?.toLowerCase()}`} onClick={() => !isReadonly && handleEdit(item)}>
                         <div className="pipeline-card-header">
-                          <span className="pipeline-card-name">{item.name}</span>
+                          <span className="pipeline-card-name">
+                            {item.name}
+                            <span style={{marginLeft:'8px',fontSize:'11px',color:item.trainingStatus === '已完成' ? '#22c55e' : '#ef4444',fontWeight:500}}>
+                              {item.trainingStatus === '已完成' ? '已培训' : '未培训'}
+                            </span>
+                          </span>
                           <span className={`priority-badge ${item.priority?.toLowerCase()}`}>{item.priority}</span>
                         </div>
                         <div className="pipeline-card-progress">{item.latestProgress || '暂无进展'}</div>
