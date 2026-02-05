@@ -1253,8 +1253,8 @@
         const jsonStr = JSON.stringify(compressed);
         // 使用 compressToEncodedURIComponent 更短且URL安全
         const encoded = LZString.compressToEncodedURIComponent(jsonStr);
-        // 使用 hash 避免服务器问题
-        const baseUrl = window.location.origin + window.location.pathname;
+        // 使用固定的 GitHub Pages 域名，确保分享链接公开可访问
+        const baseUrl = 'https://yangtong0310.github.io/property-workflow/';
         return `${baseUrl}#d=${encoded}`;
       } catch (e) {
         console.error('生成分享链接失败:', e);
